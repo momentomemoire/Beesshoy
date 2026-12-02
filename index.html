@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="en" class="snap-on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beesshoy — Marketing & Creative Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --ink: #09090b;
+      --muted: #2b2614;
+      --bee-yellow: #ffd400;
+      --bee-bright: #ffe629;
+      --bee-amber: #ff9e00;
+      --bee-carbon: #0b0b0e;
+      --bee-steel: #16161c;
+      --num: rgba(9, 9, 11, .14);
+      --num-dark: rgba(255, 212, 0, .28);
+      --accent: #09090b;
+      --pad: clamp(18px, 3.2vw, 46px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    html.snap-on {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    html.snap-on section {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bee-yellow);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      z-index: 30;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      padding: 18px var(--pad) 0;
+      pointer-events: none;
+    }
+
+    .nav > * {
+      pointer-events: auto;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-right: clamp(24px, 4.5vw, 60px);
+      border-radius: 50%;
+      box-shadow: 0 6px 20px rgba(9, 9, 11, .18);
+      transition: transform .55s cubic-bezier(.2, .8, .2, 1), box-shadow .55s ease;
+    }
+
+    .logo svg {
+      width: 46px;
+      height: 46px;
+      display: block;
+    }
+
+    .logo:hover {
+      transform: scale(1.08) rotate(-6deg);
+      box-shadow: 0 10px 26px rgba(9, 9, 11, .28);
+    }
+
+    .nav__links {
+      display: flex;
+      gap: clamp(22px, 4.5vw, 58px);
+      font-size: 15.5px;
+      font-weight: 500;
+    }
+
+    .nav__links a {
+      position: relative;
+    }
+
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s ease;
+    }
+
+    .nav__links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav__cta {
+      margin-left: auto;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: var(--bee-carbon);
+      color: var(--bee-bright);
+      letter-spacing: -.01em;
+      transition: transform .3s ease, background-color .4s ease, color .4s ease, box-shadow .3s ease;
+      box-shadow: 0 6px 18px rgba(9, 9, 11, .18);
+    }
+
+    .nav__cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(9, 9, 11, .28);
+    }
+
+    .nav, .badge, .snap-toggle {
+      transition: color .5s ease, border-color .5s ease, background-color .5s ease;
+    }
+
+    body.on-dark .nav,
+    body.on-dark .badge,
+    body.on-dark .snap-toggle {
+      color: var(--bee-bright);
+    }
+
+    body.on-dark .nav__cta {
+      background: var(--bee-bright);
+      color: var(--bee-carbon);
+      box-shadow: 0 6px 22px rgba(255, 212, 0, .26);
+    }
+
+    /* SNAP TOGGLE */
+    .snap-toggle {
+      position: fixed;
+      z-index: 30;
+      left: var(--pad);
+      bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border: 1.5px solid rgba(9, 9, 11, .35);
+      border-radius: 999px;
+      background: rgba(255, 230, 41, .55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--bee-carbon);
+      cursor: pointer;
+    }
+
+    .snap-toggle:hover {
+      border-color: currentColor;
+    }
+
+    .snap-toggle:focus-visible {
+      outline: 2px solid var(--bee-carbon);
+      outline-offset: 2px;
+    }
+
+    .snap-toggle__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bee-carbon);
+      opacity: .35;
+      transition: opacity .3s ease, transform .3s ease, background-color .5s ease;
+    }
+
+    html.snap-on .snap-toggle__dot {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    body.on-dark .snap-toggle {
+      border-color: rgba(255, 212, 0, .4);
+      background: rgba(11, 11, 14, .65);
+    }
+
+    body.on-dark .snap-toggle__dot {
+      background: var(--bee-bright);
+    }
+
+    /* BADGE */
+    .badge {
+      position: fixed;
+      z-index: 30;
+      right: var(--pad);
+      bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--bee-carbon);
+    }
+
+    .badge b {
+      font-weight: 800;
+      color: var(--bee-carbon);
+    }
+
+    body.on-dark .badge b {
+      color: var(--bee-bright);
+    }
+
+    .badge svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* BEE CANVAS */
+    #bee {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    #bee.ready {
+      opacity: 1;
+    }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+      min-height: 100vh;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Subtle Transformers Bumblebee carbon racing-stripe accents */
+    .stripes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(115deg, transparent 44%, rgba(9, 9, 11, .045) 44%, rgba(9, 9, 11, .045) 47.5%, transparent 47.5%, transparent 49%, rgba(9, 9, 11, .045) 49%, rgba(9, 9, 11, .045) 51%, transparent 51%);
+      z-index: 0;
+    }
+
+    .flower {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+    }
+
+    /* HERO */
+    .hero {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 244, 110, .85) 0%, rgba(255, 212, 0, .55) 48%, rgba(255, 162, 0, .88) 100%),
+        url("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261016_130303_301c35dd-e2d1-4b40-a396-2b53f884d787.png") center/cover no-repeat;
+      background-blend-mode: overlay, normal;
+      overflow: visible;
+      z-index: 3;
+    }
+
+    .hero h1 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 15.5vh;
+      text-align: center;
+      font-weight: 800;
+      font-size: clamp(42px, 6.25vw, 112px);
+      line-height: 1.04;
+      letter-spacing: -.035em;
+      color: var(--ink);
+      text-shadow: 0 2px 32px rgba(255, 238, 90, .55);
+      will-change: transform;
+      z-index: 2;
+    }
+
+    .hero h1 .line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: .06em;
+    }
+
+    .hero h1 .line span {
+      display: inline-block;
+      transform: translateY(110%);
+    }
+
+    .loaded .hero h1 .line span {
+      animation: rise 1.1s cubic-bezier(.2, .8, .15, 1) forwards;
+    }
+
+    .hero h1 .line:nth-child(2) span {
+      animation-delay: .12s;
+    }
+
+    @keyframes rise {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .hero__side {
+      position: absolute;
+      right: clamp(24px, 6.5vw, 120px);
+      top: 59vh;
+      width: min(275px, 80vw);
+      z-index: 2;
+      opacity: 0;
+    }
+
+    .loaded .hero__side {
+      animation: fade 1s .7s ease forwards;
+    }
+
+    .hero__side p {
+      font-size: clamp(15px, 1.45vw, 20px);
+      line-height: 1.35;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .join {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 36px;
+      font-weight: 700;
+      font-size: clamp(15px, 1.4vw, 19px);
+      color: var(--ink);
+    }
+
+    .join i {
+      width: 28px;
+      height: 34px;
+      border: 2px solid var(--bee-carbon);
+      background: var(--bee-carbon);
+      color: var(--bee-bright);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      transition: transform .35s ease, background .35s;
+    }
+
+    .join i svg {
+      width: 9px;
+      height: 9px;
+    }
+
+    .join:hover i {
+      transform: translateX(4px);
+    }
+
+    .hero .flower--cosmos {
+      width: clamp(420px, 64vw, 1100px);
+      left: -14vw;
+      bottom: -24vw;
+      transform-origin: 60% 40%;
+      filter: sepia(1) saturate(5.2) hue-rotate(8deg) brightness(1.02) contrast(1.18) drop-shadow(0 30px 45px rgba(9, 9, 11, .28));
+      z-index: 1;
+    }
+
+    /* SHARED TYPE */
+    .num {
+      font-weight: 700;
+      line-height: .8;
+      letter-spacing: -.06em;
+      font-size: clamp(110px, 15vw, 250px);
+      color: var(--num);
+    }
+
+    .title {
+      font-weight: 800;
+      font-size: clamp(30px, 3.4vw, 56px);
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+
+    .copy {
+      margin-top: 22px;
+      font-size: clamp(13.5px, 1.05vw, 16px);
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 430px;
+      font-weight: 400;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1.1s cubic-bezier(.2, .8, .15, 1);
+    }
+
+    .in .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .in .reveal.d1 {
+      transition-delay: .1s;
+    }
+
+    .in .reveal.d2 {
+      transition-delay: .22s;
+    }
+
+    .in .reveal.d3 {
+      transition-delay: .34s;
+    }
+
+    /* SECTION 01 */
+    .s1 {
+      background: linear-gradient(180deg, #ffbe00 0%, #ffe026 55%, #ffd000 100%);
+      z-index: 2;
+    }
+
+    .s1 .flower--hang {
+      width: clamp(380px, 46vw, 820px);
+      left: -9vw;
+      top: -14vw;
+      transform-origin: 50% 0%;
+      filter: sepia(1) saturate(5) hue-rotate(10deg) brightness(1.04) contrast(1.18) drop-shadow(0 28px 42px rgba(9, 9, 11, .24));
+    }
+
+    .s1 .num {
+      position: absolute;
+      left: 6vw;
+      top: 50vh;
+    }
+
+    .s1 .text {
+      position: absolute;
+      left: 50vw;
+      top: 41vh;
+      width: min(520px, 44vw);
+    }
+
+    /* SECTION 02 (Transformers Carbon Black & Glowing Bumblebee Gold) */
+    .s2 {
+      background:
+        radial-gradient(circle at 75% 65%, rgba(255, 196, 0, .18) 0%, rgba(11, 11, 14, .92) 55%, #070709 100%),
+        url("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132814_c3d2b090-c27d-49d1-8107-66d0cfa216c2.png") center/cover no-repeat;
+      background-blend-mode: normal, luminosity;
+      color: #fff;
+      z-index: 3;
+    }
+
+    .s2::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 7, 9, .86) 0%, rgba(7, 7, 9, .45) 60%, rgba(7, 7, 9, .2) 100%),
+        linear-gradient(115deg, transparent 58%, rgba(255, 212, 0, .06) 58%, rgba(255, 212, 0, .06) 61%, transparent 61%, transparent 62.5%, rgba(255, 212, 0, .06) 62.5%, rgba(255, 212, 0, .06) 64%, transparent 64%);
+    }
+
+    .s2 .num {
+      color: var(--num-dark);
+      position: relative;
+    }
+
+    .s2 .text {
+      position: absolute;
+      left: 6vw;
+      top: 22vh;
+      width: min(500px, 46vw);
+      z-index: 2;
+    }
+
+    .s2 .title {
+      margin-top: 22px;
+      color: var(--bee-bright);
+    }
+
+    .s2 .copy {
+      color: rgba(255, 248, 220, .86);
+    }
+
+    .s2 .flower--iris {
+      width: clamp(380px, 46vw, 820px);
+      right: -8vw;
+      bottom: -20vw;
+      transform-origin: 30% 30%;
+      filter: sepia(1) saturate(6) hue-rotate(12deg) brightness(1.1) contrast(1.22) drop-shadow(0 40px 60px rgba(0, 0, 0, .75));
+      z-index: 2;
+    }
+
+    /* SECTION 03 */
+    .s3 {
+      background: linear-gradient(180deg, #ffd000 0%, #ffe629 52%, #ffbe00 100%);
+      z-index: 1;
+    }
+
+    .s3 .flower--passion {
+      width: clamp(360px, 42vw, 760px);
+      left: -10vw;
+      top: 6vh;
+      transform-origin: 40% 50%;
+      filter: sepia(1) saturate(5) hue-rotate(8deg) brightness(1.02) contrast(1.2) drop-shadow(0 28px 42px rgba(9, 9, 11, .24));
+    }
+
+    .s3 .text {
+      position: absolute;
+      left: 54vw;
+      top: 26vh;
+      width: min(500px, 40vw);
+    }
+
+    .s3 .title {
+      margin-top: 24px;
+    }
+
+    /* FOOTER */
+    .foot {
+      background: radial-gradient(circle at 50% 28%, #ffe838 0%, #ffd000 58%, #ffaa00 100%);
+      height: 100vh;
+      z-index: 1;
+    }
+
+    .foot .brand {
+      position: absolute;
+      left: var(--pad);
+      bottom: 80px;
+    }
+
+    .foot .brand strong {
+      display: block;
+      font-size: clamp(32px, 3.2vw, 48px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--ink);
+    }
+
+    .foot .brand span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .foot .cols {
+      position: absolute;
+      right: calc(var(--pad) + 120px);
+      bottom: 80px;
+      display: flex;
+      gap: 64px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .foot .cols a {
+      display: block;
+      line-height: 1.9;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .foot .cols a:hover {
+      opacity: .68;
+      transform: translateX(3px);
+    }
+
+    .foot .cta {
+      position: absolute;
+      left: 50%;
+      top: 18vh;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+
+    .foot .cta .title {
+      font-size: clamp(30px, 3.6vw, 60px);
+    }
+
+    /* LOADER */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bee-carbon);
+      display: grid;
+      place-items: center;
+      transition: opacity .8s ease, visibility .8s;
+    }
+
+    .loader.done {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader svg {
+      width: 84px;
+      height: 84px;
+      animation: pulseLogo 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 28px rgba(255, 212, 0, .45));
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    /* REDUCED MOTION ACCESSIBILITY */
+    @media (prefers-reduced-motion: reduce) {
+      html,
+      html.snap-on {
+        scroll-behavior: auto !important;
+      }
+
+      .loader svg {
+        animation: none !important;
+      }
+
+      .loader,
+      .logo,
+      .nav__links a::after,
+      .nav__cta,
+      .nav,
+      .badge,
+      .snap-toggle,
+      .snap-toggle__dot,
+      #bee,
+      .join i,
+      .reveal {
+        transition: none !important;
+      }
+
+      .hero h1 .line span,
+      .loaded .hero h1 .line span {
+        transform: none !important;
+        animation: none !important;
+      }
+
+      .hero__side,
+      .loaded .hero__side {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .flower,
+      .hero h1 {
+        transform: none !important;
+        will-change: auto;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 760px) {
+      .nav__links {
+        display: none;
+      }
+
+      .hero h1 {
+        top: 14vh;
+      }
+
+      .hero__side {
+        top: auto;
+        bottom: 14vh;
+        right: 18px;
+        width: 66vw;
+      }
+
+      .hero .flower--cosmos {
+        width: 110vw;
+        left: -38vw;
+        bottom: -55vw;
+      }
+
+      .s1 .num {
+        top: 16vh;
+        left: auto;
+        right: 6vw;
+      }
+
+      .s1 .text,
+      .s3 .text {
+        left: 18px;
+        right: 18px;
+        width: auto;
+        top: auto;
+        bottom: 10vh;
+      }
+
+      .s2 .text {
+        left: 18px;
+        right: 18px;
+        width: auto;
+        top: 14vh;
+      }
+
+      .s3 .flower--passion {
+        width: 90vw;
+      }
+
+      .foot .cols {
+        right: 18px;
+        bottom: 150px;
+        gap: 30px;
+      }
+
+      .foot .brand {
+        bottom: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable Beesshoy Emblem Definition -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <radialGradient id="beesshoyDiscGrad" cx="42%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#fff04d"/>
+        <stop offset="58%" stop-color="#ffd000"/>
+        <stop offset="100%" stop-color="#ff9900"/>
+      </radialGradient>
+      <linearGradient id="beesshoyWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff36b"/>
+        <stop offset="52%" stop-color="#ffc800"/>
+        <stop offset="100%" stop-color="#ff9200"/>
+      </linearGradient>
+      <symbol id="beesshoy-emblem" viewBox="0 0 200 200">
+        <!-- Outer golden-amber badge circle -->
+        <circle cx="100" cy="100" r="96" fill="url(#beesshoyDiscGrad)"/>
+        <!-- Bold black letter B body -->
+        <path d="M84 44 L118 44 C141 44 152 56 152 72 C152 84 144 93 132 97 C148 101 157 112 157 127 C157 146 141 157 115 157 L74 157 L96 101 Z" fill="#09090b"/>
+        <!-- Upper sweeping wing -->
+        <path d="M107 96 C95 62 68 38 47 45 C36 49 38 66 53 77 C68 88 89 93 107 96 Z" fill="url(#beesshoyWingGrad)" stroke="#09090b" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- Middle sweeping wing -->
+        <path d="M106 98 C86 81 62 72 48 79 C40 84 44 96 60 100 C76 104 92 101 106 98 Z" fill="url(#beesshoyWingGrad)" stroke="#09090b" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- Lower sweeping wing -->
+        <path d="M107 101 C86 105 63 118 55 137 C50 149 62 158 77 150 C92 142 101 121 107 101 Z" fill="url(#beesshoyWingGrad)" stroke="#09090b" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- Cute golden bumblebee inside lower bowl of B -->
+        <g transform="translate(126, 126) rotate(-36)">
+          <!-- Bee wings -->
+          <ellipse cx="-5" cy="-12" rx="9" ry="5" transform="rotate(-24 -5 -12)" fill="url(#beesshoyWingGrad)" stroke="#09090b" stroke-width="1.6"/>
+          <ellipse cx="2" cy="-10" rx="7.5" ry="4" transform="rotate(-8 2 -10)" fill="url(#beesshoyWingGrad)" stroke="#09090b" stroke-width="1.4"/>
+          <!-- Bee body -->
+          <ellipse cx="0" cy="0" rx="15" ry="10.5" fill="url(#beesshoyWingGrad)"/>
+          <!-- Black stripes -->
+          <path d="M-6 -9.5 Q-4 0 -6 9.5" fill="none" stroke="#09090b" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M1 -10.2 Q3 0 1 10.2" fill="none" stroke="#09090b" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Eye -->
+          <circle cx="9.5" cy="-2.2" r="1.8" fill="#09090b"/>
+          <!-- Antennae -->
+          <path d="M12 -6 Q17 -12 20 -10" fill="none" stroke="#09090b" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="20.5" cy="-10" r="1.7" fill="url(#beesshoyWingGrad)"/>
+          <path d="M14 -2 Q20 -6 23 -3" fill="none" stroke="#09090b" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="23.5" cy="-3" r="1.7" fill="url(#beesshoyWingGrad)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="loader" id="loader">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <use href="#beesshoy-emblem"/>
+    </svg>
+  </div>
+
+  <nav class="nav">
+    <a class="logo" href="#top" aria-label="Beesshoy Home">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <use href="#beesshoy-emblem"/>
+      </svg>
+    </a>
+    <div class="nav__links">
+      <a href="#about">What We Do</a>
+      <a href="#contact">Ping Us</a>
+    </div>
+    <a class="nav__cta" href="#access">Let's Buzz!</a>
+  </nav>
+
+  <canvas id="bee"></canvas>
+
+  <main>
+    <section class="hero" id="top" data-theme="light">
+      <div class="stripes" aria-hidden="true"></div>
+      <h1 data-speed="0.55"><span class="line"><span>Bold marketing</span></span><span class="line"><span>built to stand out</span></span></h1>
+      <img class="flower flower--cosmos" data-speed="-0.25" data-rot="8" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132919_c994332b-7f9d-43b5-933d-1e94faa91dd4.png" alt="">
+      <div class="hero__side">
+        <p>Full-service brand strategy, creative campaigns, and high-impact content by Beesshoy.</p>
+        <a class="join" href="#access"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Let's Buzz!</a>
+      </div>
+    </section>
+
+    <section class="s1" id="about" data-theme="light">
+      <div class="stripes" aria-hidden="true"></div>
+      <img class="flower flower--hang" data-speed="0.35" data-rot="-6" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132924_764b726d-d37a-44cc-8eba-662d823d9a4c.png" alt="">
+      <div class="num reveal">01</div>
+      <div class="text">
+        <h2 class="title reveal d1">Strategy, Brand<br>& Creative<br>Storytelling</h2>
+        <p class="copy reveal d2">We blend sharp marketing insight with standout creative execution—crafting campaigns, brand identities, and digital experiences that turn attention into lasting growth.</p>
+      </div>
+    </section>
+
+    <section class="s2" id="access" data-theme="dark">
+      <div class="text">
+        <div class="num reveal">02</div>
+        <h2 class="title reveal d1">Scale Your<br>Next Campaign</h2>
+        <p class="copy reveal d2">Partner with Beesshoy for data-driven marketing strategy, scroll-stopping creative direction, and full-funnel brand launches built to outshine the competition.</p>
+      </div>
+      <img class="flower flower--iris" data-speed="-0.3" data-rot="10" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132926_a7892ae5-8052-4e4b-96a8-ccbdcaaaa5ad.png" alt="">
+    </section>
+
+    <section class="s3" data-theme="light">
+      <div class="stripes" aria-hidden="true"></div>
+      <img class="flower flower--passion" data-speed="-0.2" data-rot="-10" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132921_d71538ea-5066-4372-963a-2f2d6468374f.png" alt="">
+      <div class="text">
+        <div class="num reveal">03</div>
+        <h2 class="title reveal d1">Driven by a<br>Full-Stack<br>Creative Hive</h2>
+        <p class="copy reveal d2">Strategists, designers, copywriters, and content creators working as one—turning ambitious brand briefs into memorable campaigns across every channel.</p>
+      </div>
+    </section>
+
+    <section class="foot" id="contact" data-theme="light">
+      <div class="stripes" aria-hidden="true"></div>
+      <div class="cta"><h2 class="title reveal">Ready to fly high?</h2><a class="join reveal d1" href="#access"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Let's Buzz!</a></div>
+      <div class="brand reveal"><strong>Beesshoy</strong><span>Marketing & Creative Agency</span></div>
+      <div class="cols reveal d1">
+        <div><a href="#">YouTube</a><a href="#">LinkedIn</a><a href="#">Instagram</a></div>
+        <div><a href="#">Facebook</a><a href="#">Behance</a></div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="snap-toggle" id="snapToggle" aria-pressed="true" aria-label="Toggle section snap scrolling">
+    <span class="snap-toggle__dot" aria-hidden="true"></span>
+    <span id="snapLabel">Snap: On</span>
+  </button>
+
+  <div class="badge">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <use href="#beesshoy-emblem"/>
+    </svg>
+    Made by <b>Beesshoy</b>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+    const BEE_GLB = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132918_e8364d8f-7df2-4788-a725-dec28ec19af8.glb";
+    const WING_TEX = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132814_3a56ac14-47d8-4e49-a163-94234dea5639.png";
+
+    // Reduced-motion & optional section-snap controls
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reducedMotion = motionQuery.matches;
+
+    const snapToggleBtn = document.getElementById("snapToggle");
+    const snapLabel = document.getElementById("snapLabel");
+
+    function setSnapEnabled(enabled) {
+      document.documentElement.classList.toggle("snap-on", enabled);
+      snapToggleBtn.setAttribute("aria-pressed", String(enabled));
+      snapLabel.textContent = enabled ? "Snap: On" : "Snap: Off";
+    }
+
+    setSnapEnabled(!reducedMotion);
+
+    snapToggleBtn.addEventListener("click", () => {
+      const next = !document.documentElement.classList.contains("snap-on");
+      setSnapEnabled(next);
+    });
+
+    motionQuery.addEventListener("change", (e) => {
+      reducedMotion = e.matches;
+      if (reducedMotion) {
+        setSnapEnabled(false);
+        sections.forEach((sec) => sec.classList.add("in"));
+      }
+      updateScrollEffects();
+    });
+
+    // DOM scroll effects
+    const sections = Array.from(document.querySelectorAll("main > section"));
+    const parallaxEls = Array.from(document.querySelectorAll("[data-speed]"));
+
+    if (reducedMotion) {
+      sections.forEach((sec) => sec.classList.add("in"));
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+        }
+      }
+    }, { threshold: 0.3 });
+
+    sections.forEach((sec) => io.observe(sec));
+
+    function updateScrollEffects() {
+      const vh = window.innerHeight || 1;
+      for (const el of parallaxEls) {
+        if (reducedMotion) {
+          el.style.transform = "";
+          continue;
+        }
+        const sec = el.closest("section");
+        if (!sec) continue;
+        const p = -sec.getBoundingClientRect().top / vh;
+        const speed = parseFloat(el.dataset.speed) || 0;
+        const rot = parseFloat(el.dataset.rot) || 0;
+        el.style.transform = `translate3d(0, ${p * speed * vh}px, 0) rotate(${p * rot}deg)`;
+      }
+
+      const probeY = vh * 0.06;
+      let isDark = false;
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          isDark = sec.dataset.theme === "dark";
+          break;
+        }
+      }
+      document.body.classList.toggle("on-dark", isDark);
+    }
+
+    window.addEventListener("scroll", updateScrollEffects, { passive: true });
+    window.addEventListener("resize", updateScrollEffects, { passive: true });
+    updateScrollEffects();
+
+    // Loader
+    const loaderEl = document.getElementById("loader");
+    const canvas = document.getElementById("bee");
+    let modelReady = false;
+
+    function dismissLoader() {
+      loaderEl.classList.add("done");
+      document.body.classList.add("loaded");
+    }
+
+    setTimeout(dismissLoader, reducedMotion ? 400 : 2500);
+
+    // Three.js scene tuned for Transformers Bumblebee Yellow & Carbon Black contrast
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 10);
+
+    window.addEventListener("resize", () => {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+    });
+
+    // Warm golden overhead key + crisp rim light to separate black armor & gold stripes
+    const hemiLight = new THREE.HemisphereLight(0xfff4c2, 0x1a1710, 1.45);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffe885, 2.9);
+    keyLight.position.set(3, 5, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffb800, 2.5);
+    rimLight.position.set(-5, 2, -4);
+    scene.add(rimLight);
+
+    const frontFill = new THREE.DirectionalLight(0xffffff, 0.95);
+    frontFill.position.set(0, -1, 5);
+    scene.add(frontFill);
+
+    // Subtle floating golden pollen & spark particle field (pauses when prefers-reduced-motion is enabled)
+    function createPollenTexture() {
+      const c = document.createElement("canvas");
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0.0, "rgba(255, 250, 205, 1)");
+      grad.addColorStop(0.32, "rgba(255, 212, 0, 0.92)");
+      grad.addColorStop(0.68, "rgba(255, 158, 0, 0.35)");
+      grad.addColorStop(1.0, "rgba(255, 158, 0, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const POLLEN_COUNT = 115;
+    const POLLEN_BOUNDS = { x: 6.4, y: 4.0, zMin: -3.2, zMax: 2.6 };
+    const pollenPositions = new Float32Array(POLLEN_COUNT * 3);
+    const pollenBase = new Float32Array(POLLEN_COUNT * 3);
+    const pollenColors = new Float32Array(POLLEN_COUNT * 3);
+    const pollenPhases = new Float32Array(POLLEN_COUNT);
+    const pollenSpeeds = new Float32Array(POLLEN_COUNT);
+    const pollenRadii = new Float32Array(POLLEN_COUNT);
+    const pollenDrift = new Float32Array(POLLEN_COUNT);
+
+    const pollenPalette = [
+      new THREE.Color(0xfff056), // bright bumblebee spark
+      new THREE.Color(0xffb800), // rich golden pollen
+      new THREE.Color(0x18181f)  // subtle dark carbon fleck
+    ];
+
+    for (let i = 0; i < POLLEN_COUNT; i++) {
+      const i3 = i * 3;
+      const bx = (Math.random() * 2 - 1) * POLLEN_BOUNDS.x;
+      const by = (Math.random() * 2 - 1) * POLLEN_BOUNDS.y;
+      const bz = POLLEN_BOUNDS.zMin + Math.random() * (POLLEN_BOUNDS.zMax - POLLEN_BOUNDS.zMin);
+
+      pollenBase[i3] = bx;
+      pollenBase[i3 + 1] = by;
+      pollenBase[i3 + 2] = bz;
+
+      pollenPositions[i3] = bx;
+      pollenPositions[i3 + 1] = by;
+      pollenPositions[i3 + 2] = bz;
+
+      const swatch = pollenPalette[i % pollenPalette.length];
+      pollenColors[i3] = swatch.r;
+      pollenColors[i3 + 1] = swatch.g;
+      pollenColors[i3 + 2] = swatch.b;
+
+      pollenPhases[i] = Math.random() * Math.PI * 2;
+      pollenSpeeds[i] = 0.35 + Math.random() * 0.6;
+      pollenRadii[i] = 0.06 + Math.random() * 0.16;
+      pollenDrift[i] = 0.015 + Math.random() * 0.04;
+    }
+
+    const pollenGeo = new THREE.BufferGeometry();
+    pollenGeo.setAttribute("position", new THREE.BufferAttribute(pollenPositions, 3));
+    pollenGeo.setAttribute("color", new THREE.BufferAttribute(pollenColors, 3));
+
+    const pollenMat = new THREE.PointsMaterial({
+      size: 0.115,
+      map: createPollenTexture(),
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.72,
+      depthWrite: false,
+      sizeAttenuation: true,
+      blending: THREE.NormalBlending
+    });
+
+    const pollenField = new THREE.Points(pollenGeo, pollenMat);
+    pollenField.frustumCulled = false;
+    scene.add(pollenField);
+
+    let pollenTime = 0;
+
+    const flight = new THREE.Group();
+    scene.add(flight);
+
+    const beeRoot = new THREE.Group();
+    flight.add(beeRoot);
+
+    // Procedural golden-amber wings matching Beesshoy's logo wings
+    const wingCanvas = document.createElement("canvas");
+    wingCanvas.width = 1024;
+    wingCanvas.height = 576;
+    const wingCtx = wingCanvas.getContext("2d");
+    const wingTex = new THREE.CanvasTexture(wingCanvas);
+    wingTex.colorSpace = THREE.SRGBColorSpace;
+
+    const wingImg = new Image();
+    wingImg.crossOrigin = "anonymous";
+    wingImg.onload = () => {
+      wingCtx.drawImage(wingImg, 0, 0, 1024, 576);
+      const imageData = wingCtx.getImageData(0, 0, 1024, 576);
+      const data = imageData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const l = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
+        const alpha = Math.max(0, Math.min(1, (l - 0.035) * 4.4)) * 255;
+        data[i] = Math.min(255, l * 255 * 1.45 + 62);
+        data[i + 1] = Math.min(255, l * 255 * 1.16 + 34);
+        data[i + 2] = Math.min(255, l * 255 * 0.18 + 6);
+        data[i + 3] = alpha;
+      }
+      wingCtx.putImageData(imageData, 0, 0);
+      wingTex.needsUpdate = true;
+    };
+    wingImg.src = WING_TEX;
+
+    function createWingGeometry(span) {
+      const geo = new THREE.PlaneGeometry(span, (span * 9) / 16);
+      geo.translate(span / 2 - span * 0.03, 0, 0);
+      geo.rotateX(-Math.PI / 2);
+      geo.rotateY(-Math.PI / 2);
+      return geo;
+    }
+
+    const flaps = [];
+
+    function buildWingSide() {
+      const sideGroup = new THREE.Group();
+      const wingSpecs = [
+        { span: 0.72, sweep: -0.42, phase: 0, lift: 0.02 },
+        { span: 0.52, sweep: -0.95, phase: -0.5, lift: -0.01 }
+      ];
+      const blurCopies = [
+        { offset: 0, opacity: 0.96 },
+        { offset: 0.55, opacity: 0.30 },
+        { offset: -0.55, opacity: 0.30 }
+      ];
+
+      for (const spec of wingSpecs) {
+        const sweepGroup = new THREE.Group();
+        sweepGroup.rotation.y = spec.sweep;
+        sweepGroup.position.y = spec.lift;
+        sideGroup.add(sweepGroup);
+
+        const geo = createWingGeometry(spec.span);
+        for (const copy of blurCopies) {
+          const flapGroup = new THREE.Group();
+          const mat = new THREE.MeshBasicMaterial({
+            map: wingTex,
+            transparent: true,
+            opacity: copy.opacity,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+            color: 0xffe45c,
+            blending: THREE.NormalBlending
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.frustumCulled = false;
+          flapGroup.add(mesh);
+          sweepGroup.add(flapGroup);
+          flaps.push({
+            group: flapGroup,
+            phase: spec.phase + copy.offset,
+            isBlurCopy: copy.offset !== 0
+          });
+        }
+      }
+      return sideGroup;
+    }
+
+    // Stylize the 3D bumblebee textures/materials into vivid Transformers Bumblebee Gold & Carbon Black
+    function enhanceBeeMaterial(mat) {
+      if (!mat) return;
+      if ("envMapIntensity" in mat) mat.envMapIntensity = 1.15;
+      if ("metalness" in mat) mat.metalness = Math.max(mat.metalness || 0, 0.28);
+      if ("roughness" in mat) mat.roughness = Math.min(mat.roughness ?? 0.5, 0.36);
+
+      if (mat.map && mat.map.image) {
+        const img = mat.map.image;
+        const w = img.width || img.videoWidth;
+        const h = img.height || img.videoHeight;
+        if (w && h) {
+          const texCanvas = document.createElement("canvas");
+          texCanvas.width = w;
+          texCanvas.height = h;
+          const ctx = texCanvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i];
+            const g = d[i + 1];
+            const b = d[i + 2];
+            const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+            if (lum > 0.34) {
+              const t = Math.min(1, (lum - 0.34) / 0.66);
+              d[i] = Math.min(255, Math.round(235 + t * 20));
+              d[i + 1] = Math.min(255, Math.round(165 + t * 65));
+              d[i + 2] = Math.round(t * 18);
+            } else {
+              const darkScale = lum / 0.34;
+              d[i] = Math.round(10 + darkScale * 18);
+              d[i + 1] = Math.round(10 + darkScale * 18);
+              d[i + 2] = Math.round(14 + darkScale * 22);
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+          const newTex = new THREE.CanvasTexture(texCanvas);
+          newTex.colorSpace = THREE.SRGBColorSpace;
+          newTex.flipY = mat.map.flipY;
+          newTex.needsUpdate = true;
+          mat.map = newTex;
+          mat.color.setHex(0xffffff);
+          mat.needsUpdate = true;
+        }
+      } else if (mat.color) {
+        const lum = mat.color.r * 0.299 + mat.color.g * 0.587 + mat.color.b * 0.114;
+        if (lum > 0.35) {
+          mat.color.setHex(0xffd400);
+        } else {
+          mat.color.setHex(0x0c0c10);
+        }
+      }
+    }
+
+    // Model load and normalisation
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.load(
+      BEE_GLB,
+      (gltf) => {
+        const model = gltf.scene;
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.frustumCulled = false;
+            if (child.material) {
+              const mats = Array.isArray(child.material) ? child.material : [child.material];
+              for (const m of mats) {
+                enhanceBeeMaterial(m);
+              }
+            }
+          }
+        });
+
+        const holder = new THREE.Group();
+        holder.add(model);
+        model.rotation.set(0, Math.PI / 2, 0);
+
+        holder.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(holder);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const maxAxis = Math.max(size.x, size.y, size.z);
+        model.scale.multiplyScalar(1 / maxAxis);
+
+        holder.updateMatrixWorld(true);
+        box.setFromObject(holder);
+        const center = new THREE.Vector3();
+        box.getCenter(center);
+        model.position.sub(center);
+
+        holder.updateMatrixWorld(true);
+        box.setFromObject(holder);
+        beeRoot.add(holder);
+
+        const anchorX = box.min.x + (box.max.x - box.min.x) * 0.66;
+        const anchorY = box.max.y * 0.86;
+        const anchorZ = (box.max.z - box.min.z) * 0.05;
+
+        const rightWings = buildWingSide();
+        rightWings.position.set(anchorX, anchorY, anchorZ);
+        beeRoot.add(rightWings);
+
+        const leftWings = buildWingSide();
+        leftWings.position.set(anchorX, anchorY, anchorZ);
+        leftWings.scale.z = -1;
+        beeRoot.add(leftWings);
+
+        modelReady = true;
+        dismissLoader();
+        canvas.classList.add("ready");
+      },
+      undefined,
+      () => {
+        dismissLoader();
+      }
+    );
+
+    // Scroll-driven flight path
+    const DESKTOP_KEYS = [
+      { x: -0.03, y: -0.12, s: 1.00, yaw: 150, pitch: 6,  roll: -4 },
+      { x: -0.30, y: -0.04, s: 1.00, yaw: 125, pitch: 10, roll: 6  },
+      { x:  0.22, y: -0.30, s: 1.00, yaw: 40,  pitch: -6, roll: -8 },
+      { x: -0.22, y:  0.02, s: 0.96, yaw: 160, pitch: 8,  roll: 4  },
+      { x:  0.02, y: -0.08, s: 0.92, yaw: 105, pitch: 4,  roll: 0  }
+    ];
+
+    const MOBILE_KEYS = [
+      { x: 0.05, y: -0.02, s: 0.75, yaw: 150, pitch: 6,  roll: -4 },
+      { x: 0.10, y:  0.12, s: 0.80, yaw: 125, pitch: 10, roll: 6  },
+      { x: 0.15, y: -0.20, s: 0.75, yaw: 40,  pitch: -6, roll: -8 },
+      { x: 0.25, y:  0.20, s: 0.72, yaw: 160, pitch: 8,  roll: 4  },
+      { x: 0.00, y:  0.10, s: 0.70, yaw: 105, pitch: 4,  roll: 0  }
+    ];
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const lerpAngle = (a, b, t) => {
+      const d = ((b - a + 540) % 360) - 180;
+      return a + d * t;
+    };
+
+    function targetAt(scrollP) {
+      const K = window.innerWidth < 760 ? MOBILE_KEYS : DESKTOP_KEYS;
+      let p = Number.isFinite(scrollP) ? scrollP : 0;
+      p = clamp(p, 0, K.length - 1);
+
+      if (reducedMotion) {
+        const nearest = K[Math.round(p)];
+        return {
+          x: nearest.x,
+          y: nearest.y,
+          s: nearest.s,
+          yaw: nearest.yaw,
+          pitch: nearest.pitch,
+          roll: nearest.roll,
+          moving: 0
+        };
+      }
+
+      const i = Math.min(K.length - 2, Math.floor(p));
+      const f = p - i;
+      const t = ease(clamp((f - 0.12) / 0.76, 0, 1));
+      const dive = Math.sin(t * Math.PI) * -0.22;
+      const a = K[i];
+      const b = K[i + 1];
+      return {
+        x: lerp(a.x, b.x, t),
+        y: lerp(a.y, b.y, t) + dive,
+        s: lerp(a.s, b.s, t) * (1 + Math.sin(t * Math.PI) * 0.12),
+        yaw: lerpAngle(a.yaw, b.yaw, t),
+        pitch: lerp(a.pitch, b.pitch, t),
+        roll: lerp(a.roll, b.roll, t),
+        moving: Math.sin(t * Math.PI)
+      };
+    }
+
+    // Animation loop
+    const initialP = window.innerHeight > 0 ? window.scrollY / window.innerHeight : 0;
+    const cur = { ...targetAt(initialP) };
+
+    const mouse = { tx: 0, ty: 0, sx: 0, sy: 0 };
+    window.addEventListener("pointermove", (e) => {
+      mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.ty = -((e.clientY / window.innerHeight) * 2 - 1);
+    }, { passive: true });
+
+    const clock = new THREE.Clock();
+
+    function updatePollen(dt, scrollP) {
+      const targetOpacity = reducedMotion
+        ? 0.56
+        : document.body.classList.contains("on-dark")
+          ? 0.88
+          : 0.72;
+      pollenMat.opacity = lerp(pollenMat.opacity, targetOpacity, Math.min(1, dt * 4));
+
+      if (reducedMotion) {
+        pollenField.position.set(0, 0, 0);
+        return;
+      }
+
+      pollenTime += dt;
+      const posAttr = pollenGeo.attributes.position;
+      const arr = posAttr.array;
+      const spanY = POLLEN_BOUNDS.y * 2;
+
+      for (let i = 0; i < POLLEN_COUNT; i++) {
+        const i3 = i * 3;
+        pollenBase[i3 + 1] += pollenDrift[i] * dt;
+        if (pollenBase[i3 + 1] > POLLEN_BOUNDS.y) {
+          pollenBase[i3 + 1] -= spanY;
+        }
+
+        const phase = pollenPhases[i];
+        const spd = pollenSpeeds[i];
+        const rad = pollenRadii[i];
+        const arg = pollenTime * spd + phase;
+
+        arr[i3] = pollenBase[i3] + Math.cos(arg) * rad;
+        arr[i3 + 1] = pollenBase[i3 + 1] + Math.sin(arg * 0.85) * (rad * 0.75);
+        arr[i3 + 2] = pollenBase[i3 + 2] + Math.sin(arg * 0.6 + phase) * (rad * 0.9);
+      }
+
+      posAttr.needsUpdate = true;
+      pollenField.position.set(
+        -mouse.sx * 0.16,
+        -mouse.sy * 0.11 + (scrollP - 2) * 0.24,
+        0
+      );
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      if (!modelReady) return;
+
+      const p = window.innerHeight > 0 ? window.scrollY / window.innerHeight : 0;
+      const tgt = targetAt(p);
+
+      const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+      const halfW = halfH * camera.aspect;
+
+      if (reducedMotion) {
+        cur.x = tgt.x;
+        cur.y = tgt.y;
+        cur.s = tgt.s;
+        cur.yaw = tgt.yaw;
+        cur.pitch = tgt.pitch;
+        cur.roll = tgt.roll;
+        cur.moving = 0;
+
+        flight.position.set(cur.x * halfW, cur.y * halfH, 0);
+        flight.scale.setScalar(halfH * 2 * 0.30 * cur.s);
+        flight.rotation.set(0, -THREE.MathUtils.degToRad(cur.yaw), 0);
+        beeRoot.rotation.set(
+          THREE.MathUtils.degToRad(cur.roll),
+          0,
+          THREE.MathUtils.degToRad(cur.pitch),
+          "YZX"
+        );
+
+        for (let i = 0; i < flaps.length; i++) {
+          const f = flaps[i];
+          f.group.visible = !f.isBlurCopy;
+          f.group.rotation.x = -0.18;
+          f.group.rotation.y = 0;
+        }
+
+        updatePollen(dt, p);
+        renderer.render(scene, camera);
+        return;
+      }
+
+      const prevX = cur.x;
+      const prevY = cur.y;
+
+      const k = 1 - Math.exp(-dt * 3.2);
+      const kYaw = 1 - Math.exp(-dt * 2.6);
+
+      cur.x = lerp(cur.x, tgt.x, k);
+      cur.y = lerp(cur.y, tgt.y, k);
+      cur.s = lerp(cur.s, tgt.s, k);
+      cur.pitch = lerp(cur.pitch, tgt.pitch, k);
+      cur.roll = lerp(cur.roll, tgt.roll, k);
+      cur.yaw = lerpAngle(cur.yaw, tgt.yaw, kYaw);
+      cur.moving = lerp(cur.moving, tgt.moving, k);
+
+      const safeDt = Math.max(dt, 0.001);
+      const vx = (cur.x - prevX) / safeDt;
+      const vy = (cur.y - prevY) / safeDt;
+
+      const kMouse = 1 - Math.exp(-dt * 2);
+      mouse.sx = lerp(mouse.sx, mouse.tx, kMouse);
+      mouse.sy = lerp(mouse.sy, mouse.ty, kMouse);
+
+      const hover = Math.sin(t * 2.1) * 0.045 + Math.sin(t * 3.7) * 0.015;
+
+      flight.position.set(
+        cur.x * halfW + Math.sin(t * 1.3) * 0.04 + mouse.sx * 0.12,
+        cur.y * halfH + hover * halfH * 0.5 + mouse.sy * 0.08,
+        Math.sin(t * 0.9) * 0.15
+      );
+
+      flight.scale.setScalar(halfH * 2 * 0.30 * cur.s);
+      flight.rotation.set(0, -THREE.MathUtils.degToRad(cur.yaw + mouse.sx * 12), 0);
+
+      const pitch = cur.pitch - clamp(vy * 22, -28, 28) + Math.sin(t * 2.1 + 1) * 3 + mouse.sy * 6;
+      const roll = cur.roll + clamp(vx * 18, -30, 30) + Math.sin(t * 1.7) * 4;
+      beeRoot.rotation.set(
+        THREE.MathUtils.degToRad(roll),
+        0,
+        THREE.MathUtils.degToRad(pitch),
+        "YZX"
+      );
+
+      const freq = Math.PI * 2 * (17 + tgt.moving * 5);
+      for (let i = 0; i < flaps.length; i++) {
+        const f = flaps[i];
+        f.group.visible = true;
+        const a = Math.sin(t * freq + f.phase);
+        f.group.rotation.x = -0.25 + a * 0.95;
+        f.group.rotation.y = a * 0.18;
+      }
+
+      updatePollen(dt, p);
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
